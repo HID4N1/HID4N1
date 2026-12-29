@@ -1,54 +1,147 @@
-<h1 align="center">Hi, I'm Diyae Eddine Sayakoul 👋</h1><p align="center">
-  <strong>Software engineer · Founder of SmartDex · Morocco</strong>
-</p><p align="center">
-  <a href="https://smartdex.ma">SmartDex</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/diyae-eddine-sayakoul/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://github.com/HID4N1?tab=repositories">Public repositories</a>
-</p>I build ERP systems, multi-tenant SaaS, and AI document workflows for teams that manage money, vehicles, and shipments. I also study AI and Data Science at EMSI.
+<img width="100%" alt="Diyae Eddine Sayakoul — Software Engineer and Founder of SmartDex" src="https://capsule-render.vercel.app/api?type=waving&color=0:090F24,55:193568,100:087F8C&height=210&section=header&text=Diyae%20Eddine%20Sayakoul&fontSize=48&fontColor=FFFFFF&fontAlignY=37&desc=Software%20Engineer%20%20%2F%2F%20%20Founder%20of%20SmartDex&descSize=19&descAlignY=56&descColor=BFF6F0" />
 
-My favorite engineering problems show up when a routine operation goes sideways. A driver collects payment but can't hand over the parcel. A ticket terminal resets its counter and two reports suddenly look identical. Those are the cases I want to understand before I design the database.
-Selected work
-Field operations & financial reconciliation
-Django REST Framework · React · PostgreSQL · Celery · Redis
+<div align="center">
 
-I built an ERP for tramway and busway field teams. An agent can work with several ticket terminals, and a single payment can settle several end-of-shift reports. Finance teams need to trace each amount back to the agent, terminal, and original document.
+**AI ENGINEERING &nbsp; / &nbsp; DATA ANALYSIS &nbsp; / &nbsp; SaaS & ERP**
 
-How I use AI here — OCR extracts the fields. The backend checks the document structure, terminal assignment, and totals. A reviewer can then resolve discrepancies against the original report before approving it.
+Morocco 🇲🇦 &nbsp; · &nbsp; AI & Data Science at EMSI
+
+[![SmartDex](https://img.shields.io/badge/SmartDex-087F8C?style=for-the-badge&logo=googlechrome&logoColor=white)](https://smartdex.ma)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-193568?style=for-the-badge)](https://www.linkedin.com/in/diyae-eddine-sayakoul/)
+[![Repositories](https://img.shields.io/badge/Repositories-10182F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HID4N1?tab=repositories)
+
+</div>
+
+<br>
+
+I build software for teams that move parcels, manage fleets, and reconcile payments. At **[SmartDex](https://smartdex.ma)**, I turn the spreadsheets, paper forms, and manual checks behind those operations into applications people use every day.
+
+My favorite design question is **“What happens when only half the job succeeds?”** A driver collects payment, but the handoff fails. The next agent needs to know where the parcel is and that the customer has already paid. That one case shapes the database, the interface, and the numbers on the dashboard.
+
+## 01 &nbsp; / &nbsp; AI & data
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### AI engineering
+
+**Document intelligence**  
+OCR, LLMs, OpenAI APIs, structured extraction, and schema validation.
+
+**Intelligent automation**  
+Tool calling, agent workflows, human review, and business rule validation.
+
+**Evaluation**  
+Test datasets, error analysis, citation checks, and latency benchmarks.
+
+</td>
+<td width="50%" valign="top">
+
+### Data analysis
+
+**Exploration & quality**  
+Python, SQL, data cleaning, duplicate detection, and anomaly investigation.
+
+**Business intelligence**  
+KPI design, financial reconciliation, operational dashboards, and Excel reporting.
+
+**Data engineering**  
+Relational modeling, PostgreSQL, ETL pipelines, and analytical data models.
+
+</td>
+</tr>
+</table>
+
+## 02 &nbsp; / &nbsp; Selected systems
+
+### Field operations & financial reconciliation
+
+`Django REST Framework` `React` `PostgreSQL` `Celery` `Redis`
+
+I built an ERP for tramway and busway field teams. An agent can use several ticket terminals, and a single payment can settle multiple shift reports. Finance teams can trace each amount back to the agent, terminal, and original document.
+
 <details>
-<summary><strong>Follow a report from upload to settlement</strong></summary>```mermaid
+<summary><strong>Inside the AI pipeline · From a scanned report to a reconciled balance</strong></summary>
+
+```mermaid
 flowchart TD
-    A[Agent uploads report] --> B[Extract fields with AI and OCR]
-    B --> C{Schema and business rules pass?}
-    C -->|Yes| D[Human review]
-    C -->|No| E[Resolve discrepancies]
-    E --> C
-    D -->|Correction needed| E
-    D -->|Approved| F[Match reports to payment]
-    F --> G[Reconcile balance]
+    A[Shift report] --> B[OCR and LLM extraction]
+    B --> C{Schema, terminal and totals valid?}
+    C -->|No| D[Investigate and correct]
+    D --> C
+    C -->|Yes| E[Human review]
+    E -->|Correction needed| D
+    E -->|Approved| F[Match reports to payment]
+    F --> G[Reconcile balance and update KPIs]
 ```
-One tricky case is a terminal counter reset. A repeated service number can belong to a new shift. To distinguish that from a duplicate upload, I look at the sequence of reports from that terminal.
-</details>Parcel logistics across Morocco and France
-Django REST Framework · Next.js · TypeScript · PostgreSQL
 
-I'm building an ERP that tracks parcels from agency registration through hub transfers, driver handoffs, and final delivery. Each handoff has to answer two questions. Who has the parcel? Has anyone collected payment?
+**An edge case I care about** — A terminal can reset its counter. Two reports with the same service number may represent different shifts. The sequence of reports from that terminal helps distinguish a reset from a duplicate upload.
 
-I model payment, custody, and delivery attempts separately. Here's what that means when a delivery fails after payment.
-Event	Who has the parcel?	Payment
-Driver collects payment	Driver	Paid
-Handoff fails and the driver records why	Driver	Paid
-Agency scans the returned parcel	Agency	Paid
-Recipient collects the parcel after verification	Recipient	Paid
-The next agent can see the failed attempt and complete the handoff without charging the recipient twice.
-Rentivo · Car rental SaaS
-Next.js · TypeScript · Django REST Framework · PostgreSQL
+</details>
 
-I'm building Rentivo so rental agencies can manage their fleets, reservations, contracts, and payments in one place. I use tenant isolation to keep each agency’s records private and role-based permissions to control what its staff can do.
+### Cross-border logistics · Morocco ↔ France
 
-Next up — I'm designing an ETL pipeline to move historical data into a separate analytics store. I want to start with one question. Which vehicles spend the most time idle between rentals?
-Tools I work with
-Area	Technologies
-Backend	Python, Django, Django REST Framework, FastAPI, Node.js
-Frontend	TypeScript, JavaScript, React, Next.js, Tailwind CSS, Material UI
-Data & background jobs	PostgreSQL, MySQL, Redis, Celery
-Infrastructure & CI/CD	Linux, Docker, Nginx, GitHub Actions, AWS, Cloudflare, Vercel
-What still runs on a spreadsheet at your company? If it involves approvals, handoffs, or reconciling payments, I'd love to hear how your team handles it. Reach me on LinkedIn.
+`Django REST Framework` `Next.js` `TypeScript` `PostgreSQL`
+
+I'm building a parcel ERP that connects agencies, hubs, and drivers. I track **custody, payment, and delivery attempts** separately so a failed handoff preserves the payment record.
+
+<details>
+<summary><strong>Inside the data model · One parcel, two attempts, one payment</strong></summary>
+
+| Event | Custody | Payment |
+| --- | --- | --- |
+| Driver collects payment | Driver | Paid |
+| Handoff fails | Driver | Paid |
+| Agency scans the return | Agency | Paid |
+| Recipient completes pickup | Recipient | Paid |
+
+**Why the distinction matters for analytics** — This counts as one delivered parcel, two attempts, and one payment. A dashboard that counts attempts as parcels would double the shipment volume.
+
+</details>
+
+### Rentivo · Multi-tenant car rental SaaS
+
+`Next.js` `TypeScript` `Django REST Framework` `PostgreSQL`
+
+I'm building Rentivo for rental agencies to manage fleets, reservations, contracts, and payments. Tenant isolation keeps each agency's records private. Role-based permissions control what staff can do within an agency.
+
+**Analytics roadmap** — I'm designing a separate reporting layer to explore fleet utilization, idle time between rentals, and revenue per available vehicle.
+
+## 03 &nbsp; / &nbsp; Engineering toolkit
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,django,fastapi,postgres,mysql,redis,nodejs,ts,react,nextjs,vite,tailwind,materialui,js,docker,linux,nginx,githubactions,aws,cloudflare,vercel&perline=7&theme=dark" alt="Backend, databases, frontend, and cloud technologies" />
+</p>
+
+<details>
+<summary><strong>Full stack and infrastructure</strong></summary>
+
+| Layer | Tools |
+| --- | --- |
+| APIs & services | Python, Django, Django REST Framework, FastAPI, Node.js |
+| Storage & background jobs | PostgreSQL, MySQL, Redis, Celery |
+| Interfaces | TypeScript, JavaScript, React, Next.js, Vite, Material UI, Tailwind CSS |
+| Deployment | Ubuntu, Docker, Gunicorn, Nginx, GitHub Actions, AWS, Cloudflare, Vercel |
+
+</details>
+
+## 04 &nbsp; / &nbsp; What I'm exploring
+
+- **AI agents** — How do I measure whether an agent chose the right tool and grounded its answer in the available evidence?
+- **Analytics engineering** — How can I move historical reporting into a data warehouse while keeping operational queries fast?
+- **Distributed systems** — How do I make retries safe when a background task can change a financial record?
+
+---
+
+<div align="center">
+
+### What still runs on a spreadsheet at your company?
+
+I'm especially interested in workflows involving documents, approvals, and payments.
+
+**[Talk to me on LinkedIn](https://www.linkedin.com/in/diyae-eddine-sayakoul/) &nbsp; · &nbsp; [Visit SmartDex](https://smartdex.ma)**
+
+</div>
+
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:090F24,55:193568,100:087F8C&height=90&section=footer" />
