@@ -1,156 +1,54 @@
-<div align="center">
+<h1 align="center">Hi, I'm Diyae Eddine Sayakoul 👋</h1><p align="center">
+  <strong>Software engineer · Founder of SmartDex · Morocco</strong>
+</p><p align="center">
+  <a href="https://smartdex.ma">SmartDex</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/diyae-eddine-sayakoul/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://github.com/HID4N1?tab=repositories">Public repositories</a>
+</p>I build ERP systems, multi-tenant SaaS, and AI document workflows for teams that manage money, vehicles, and shipments. I also study AI and Data Science at EMSI.
 
-# Hi, I'm Diyae Eddine 👋
+My favorite engineering problems show up when a routine operation goes sideways. A driver collects payment but can't hand over the parcel. A ticket terminal resets its counter and two reports suddenly look identical. Those are the cases I want to understand before I design the database.
+Selected work
+Field operations & financial reconciliation
+Django REST Framework · React · PostgreSQL · Celery · Redis
 
-### Software Engineer · SaaS Builder · AI & Automation · Founder @ SmartDex
+I built an ERP for tramway and busway field teams. An agent can work with several ticket terminals, and a single payment can settle several end-of-shift reports. Finance teams need to trace each amount back to the agent, terminal, and original document.
 
-I design and build **production-oriented software systems** that transform
-real business operations into scalable digital platforms.
+How I use AI here — OCR extracts the fields. The backend checks the document structure, terminal assignment, and totals. A reviewer can then resolve discrepancies against the original report before approving it.
+<details>
+<summary><strong>Follow a report from upload to settlement</strong></summary>```mermaid
+flowchart TD
+    A[Agent uploads report] --> B[Extract fields with AI and OCR]
+    B --> C{Schema and business rules pass?}
+    C -->|Yes| D[Human review]
+    C -->|No| E[Resolve discrepancies]
+    E --> C
+    D -->|Correction needed| E
+    D -->|Approved| F[Match reports to payment]
+    F --> G[Reconcile balance]
+```
+One tricky case is a terminal counter reset. A repeated service number can belong to a new shift. To distinguish that from a duplicate upload, I look at the sequence of reports from that terminal.
+</details>Parcel logistics across Morocco and France
+Django REST Framework · Next.js · TypeScript · PostgreSQL
 
-[![Website](https://img.shields.io/badge/SmartDex-smartdex.ma-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://smartdex.ma)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Diyae_Eddine-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/diyae-eddine-sayakoul/)
-[![GitHub](https://img.shields.io/badge/GitHub-HID4N1-181717?style=for-the-badge&logo=github)](https://github.com/HID4N1)
+I'm building an ERP that tracks parcels from agency registration through hub transfers, driver handoffs, and final delivery. Each handoff has to answer two questions. Who has the parcel? Has anyone collected payment?
 
-</div>
+I model payment, custody, and delivery attempts separately. Here's what that means when a delivery fails after payment.
+Event	Who has the parcel?	Payment
+Driver collects payment	Driver	Paid
+Handoff fails and the driver records why	Driver	Paid
+Agency scans the returned parcel	Agency	Paid
+Recipient collects the parcel after verification	Recipient	Paid
+The next agent can see the failed attempt and complete the handoff without charging the recipient twice.
+Rentivo · Car rental SaaS
+Next.js · TypeScript · Django REST Framework · PostgreSQL
 
----
+I'm building Rentivo so rental agencies can manage their fleets, reservations, contracts, and payments in one place. I use tenant isolation to keep each agency’s records private and role-based permissions to control what its staff can do.
 
-## 👨‍💻 About Me
-
-I'm a software engineer focused on building systems where **software meets real business operations**.
-
-My work spans:
-
-- 🏢 **Enterprise applications & ERP systems**
-- 🚀 **Multi-tenant SaaS platforms**
-- 🤖 **AI-powered document processing & automation**
-- 📊 **Data engineering, analytics & reporting**
-- ⚙️ **Business process automation**
-- ☁️ **Cloud infrastructure & CI/CD**
-- 🧠 **Backend architecture & complex business logic**
-
-I enjoy taking messy operational processes — spreadsheets, paperwork, manual approvals,
-financial reconciliation and disconnected workflows — and turning them into
-**structured, auditable and scalable software systems**.
-
-I'm also building **SmartDex**, a technology company focused on custom software,
-AI automation and SaaS solutions for businesses.
-
----
-
-## 🛠️ Technology Stack
-
-### Backend
-
-<p>
-<img src="https://skillicons.dev/icons?i=python,django,fastapi,nodejs" />
-</p>
-
-### Frontend
-
-<p>
-<img src="https://skillicons.dev/icons?i=react,nextjs,typescript,javascript,html,css,tailwind" />
-</p>
-
-### Data & Databases
-
-<p>
-<img src="https://skillicons.dev/icons?i=postgres,mysql,redis" />
-</p>
-
-`ETL` · `Data Warehousing` · `Data Lakes` · `Analytics` · `OLTP / OLAP`
-
-### Cloud & DevOps
-
-<p>
-<img src="https://skillicons.dev/icons?i=docker,nginx,githubactions,aws,vercel,cloudflare,linux" />
-</p>
-
-### Tools
-
-<p>
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman" />
-</p>
-
----
-
-## 🚀 What I'm Building
-
-### 🚗 Rentivo — Car Rental SaaS
-
-A multi-tenant SaaS platform designed for professional car rental agencies.
-
-**Architecture**
-
-`Next.js` · `TypeScript` · `Django REST Framework` · `PostgreSQL`
-
-Key areas include:
-
-- Fleet management
-- Customer management
-- Reservations
-- Contracts
-- Payments
-- Reporting & analytics
-- Tenant management
-- Subscription & billing architecture
-- Role-based access control
-- Multi-tenant data isolation
-
-The project is also evolving toward a **data analytics architecture** combining
-transactional OLTP systems with ETL pipelines, data lake storage and analytical workloads.
-
----
-
-### 🏢 Enterprise Field Operations & Financial Platform
-
-A production-oriented enterprise platform for managing distributed field operations,
-financial documents and transaction reconciliation.
-
-`Django` · `DRF` · `React` · `PostgreSQL` · `Redis` · `Celery`
-
-The system includes:
-
-- Field mission management
-- Agent workflows
-- Device/terminal assignment
-- AI-assisted document extraction
-- Financial reconciliation
-- Transaction settlement
-- Expense management
-- Recovery workflows
-- Operational dashboards
-- Financial KPIs
-- Reporting & Excel exports
-- Role-based permissions
-- Audit-friendly business rules
-
-The platform is designed around a core principle:
-
-> **Operational data should remain traceable from the real-world event to the financial result.**
-
----
-
-### 🤖 AI Document Intelligence
-
-Building document-processing workflows that turn operational documents into
-structured business data.
-
-Typical pipeline:
-
-```text
-Document
-   ↓
-Upload
-   ↓
-AI / OCR Extraction
-   ↓
-Schema Validation
-   ↓
-Business Rule Validation
-   ↓
-Human Review
-   ↓
-Structured Data
-   ↓
-Analytics / Financial Workflows
+Next up — I'm designing an ETL pipeline to move historical data into a separate analytics store. I want to start with one question. Which vehicles spend the most time idle between rentals?
+Tools I work with
+Area	Technologies
+Backend	Python, Django, Django REST Framework, FastAPI, Node.js
+Frontend	TypeScript, JavaScript, React, Next.js, Tailwind CSS, Material UI
+Data & background jobs	PostgreSQL, MySQL, Redis, Celery
+Infrastructure & CI/CD	Linux, Docker, Nginx, GitHub Actions, AWS, Cloudflare, Vercel
+What still runs on a spreadsheet at your company? If it involves approvals, handoffs, or reconciling payments, I'd love to hear how your team handles it. Reach me on LinkedIn.
